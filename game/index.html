@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Ledger — Four Suits, Three Flames</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <div>
+        <h1>Lantern Ledger</h1>
+        <p>Four suits · three flames · one ledger</p>
+      </div>
+    </div>
+    <div id="match-meta">
+      <span id="round-label">Round 1 of 6</span>
+      <span id="deck-label">Deck 38</span>
+      <button id="sound-btn" type="button" title="Toggle sound (M)">Sound on</button>
+      <button id="help-btn" type="button" title="How to play (H)">How to play</button>
+    </div>
+  </header>
+
+  <section id="rival-bar" class="keeper-bar">
+    <div class="keeper-id">
+      <span class="avatar rival-avatar" aria-hidden="true">☾</span>
+      <div>
+        <strong>The Rival Keeper</strong>
+        <span id="rival-mood">watching your hand…</span>
+      </div>
+    </div>
+    <div class="vitals">
+      <span class="life" id="rival-life">♥ 38</span>
+      <span class="life-track"><span id="rival-life-fill"></span></span>
+      <span class="energy" id="rival-energy">⚡ 6</span>
+      <span class="lanterns-won" id="rival-lanterns">Lanterns 0</span>
+    </div>
+  </section>
+
+  <section id="rival-hand" aria-label="Rival hand"></section>
+
+  <main id="table" aria-label="The three lanterns"></main>
+
+  <section id="banner" aria-live="polite"></section>
+
+  <section id="your-bar" class="keeper-bar">
+    <div class="keeper-id">
+      <span class="avatar you-avatar" aria-hidden="true">☀</span>
+      <div>
+        <strong>You, Keeper of the Ledger</strong>
+        <span id="your-mood">pick a card, then a lantern</span>
+      </div>
+    </div>
+    <div class="vitals">
+      <span class="life" id="your-life">♥ 38</span>
+      <span class="life-track"><span id="your-life-fill"></span></span>
+      <span class="energy" id="your-energy">⚡ 6</span>
+      <span class="lanterns-won" id="your-lanterns">Lanterns 0</span>
+    </div>
+  </section>
+
+  <section id="your-hand" aria-label="Your hand"></section>
+
+  <nav id="actions">
+    <button id="bank-btn" type="button">Bank card <small>+2 ⚡, draw 1 · B</small></button>
+    <button id="pass-btn" type="button">Pass <small>+1 ⚡ · Space</small></button>
+    <button id="hint-btn" type="button">Hint <small>best play · ?</small></button>
+    <span id="turn-label">Your turn</span>
+  </nav>
+
+  <aside id="log" aria-label="Match log"></aside>
+</div>
+
+<div id="title-screen" class="overlay">
+  <div class="panel title-panel">
+    <p class="kicker">A duel of lanterns</p>
+    <h2>Lantern<br>Ledger</h2>
+    <p class="tagline">Three lanterns burn between you and the Rival Keeper.
+      Feed each flame the stronger hand of cards — matching its suit glows
+      for <strong>+4</strong>, pairs and runs flare higher — and the loser
+      takes the lantern's damage. Snuff the rival's <strong>38 ♥</strong>
+      before yours goes dark.</p>
+    <div class="suit-row" id="title-suits"></div>
+    <div class="difficulty" role="radiogroup" aria-label="Difficulty">
+      <button type="button" data-difficulty="casual">Casual</button>
+      <button type="button" data-difficulty="sharp" class="chosen">Sharp</button>
+      <button type="button" data-difficulty="master">Master</button>
+    </div>
+    <button id="start-btn" type="button">Light the lanterns</button>
+    <p class="controls-note">Mouse: click a card, then a lantern · Keys 1–7 pick a card,
+      Q/W/E choose a lantern, B banks, Space passes</p>
+  </div>
+</div>
+
+<div id="help-screen" class="overlay hidden">
+  <div class="panel">
+    <h2>How to play</h2>
+    <ol class="rules">
+      <li><strong>Three lanterns</strong> — Ember, Tide, Thorn or Star — each
+        worth 5, 7 or 9 damage. Their suits change every round.</li>
+      <li>On your turn, <strong>play one card</strong> into a lantern, paying
+        its ⚡ cost (shown top-right). You gain +2 ⚡ each turn.</li>
+      <li>A card adds its rank; <strong>matching the lantern's suit adds +4</strong>.
+        A pair adds +5, a triple +12, three of one suit +6, a run of three +6.</li>
+      <li>Or <strong>bank</strong> a card (+2 ⚡ and draw) or <strong>pass</strong> (+1 ⚡)
+        to save a sovereign for the 9-damage flame.</li>
+      <li>After six actions each, lanterns settle: the stronger side deals
+        that lantern's damage, plus up to +3 for a wide margin. A tie heals both keepers 1 ♥.</li>
+      <li>Reduce the rival from <strong>38 ♥</strong> to zero, or lead on ♥
+        after six rounds. Lanterns won break a tie.</li>
+    </ol>
+    <button id="help-close" type="button">Back to the table</button>
+  </div>
+</div>
+
+<div id="end-screen" class="overlay hidden">
+  <div class="panel end-panel">
+    <p class="kicker" id="end-kicker">The ledger closes</p>
+    <h2 id="end-title">Victory</h2>
+    <p id="end-story"></p>
+    <div id="end-stats"></div>
+    <button id="again-btn" type="button">Light them again</button>
+  </div>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
